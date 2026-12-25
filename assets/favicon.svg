@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <!-- clear middle, light from the top left, shade gathering at the lower right edge -->
+    <radialGradient id="body" cx=".5" cy=".5" r=".5" fx=".40" fy=".36"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#e6f4ff" stop-opacity=".14"/><stop offset=".84" stop-color="#a9d4f7" stop-opacity=".34"/><stop offset="1" stop-color="#6fb2ea" stop-opacity=".72"/></radialGradient>
+    <radialGradient id="pool" cx=".66" cy=".90" r=".42"><stop offset="0" stop-color="#bfe3ff" stop-opacity=".5"/><stop offset="1" stop-color="#bfe3ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rim" x1=".15" y1=".1" x2=".85" y2=".9"><stop offset="0" stop-color="#d9efff"/><stop offset=".5" stop-color="#8cc4f2"/><stop offset="1" stop-color="#5a9fdf"/></linearGradient>
+    <linearGradient id="v1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6ff"/><stop offset="1" stop-color="#35b8ff"/></linearGradient>
+    <linearGradient id="v2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58abff"/><stop offset="1" stop-color="#3192ff"/></linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30.500" fill="url(#body)"/>
+  <circle cx="32" cy="32" r="30.500" fill="url(#pool)"/>
+  <circle cx="32" cy="32" r="30.300" fill="none" stroke="url(#rim)" stroke-width="1.800"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16.500 23 26 44 35.500 23" stroke="url(#v1)"/>
+    <path d="M28.500 23 38 44 47.500 23" stroke="url(#v2)" stroke-opacity=".8"/>
+  </g>
+  <path d="M8.700 22.500A25.200 25.200 0 0 1 22.500 8.700" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round"/>
+  <circle cx="28.300" cy="7.300" r="1.500" fill="#fff"/>
+  <path d="M54.300 43.500A25.200 25.200 0 0 1 43.500 54.300" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-opacity=".85"/>
+</svg>

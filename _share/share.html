@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Share card, 1200 x 630</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    position: relative; width: 1200px; height: 630px; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; color: #000;
+    background:
+      radial-gradient(620px 520px at 92% 2%, rgba(46,140,255,.85), transparent 72%),
+      radial-gradient(560px 480px at 0% 30%, rgba(70,206,226,.75), transparent 72%),
+      radial-gradient(560px 420px at 78% 108%, rgba(255,176,108,.75), transparent 72%),
+      radial-gradient(520px 420px at 10% 108%, rgba(66,122,255,.70), transparent 72%),
+      #eef1f8;
+  }
+  /* drops behind the glass, so its edge has something to bend */
+  .drop { position: absolute; border-radius: 50%; }
+  .d1 { width: 230px; height: 230px; left: -52px; top: 404px; background: radial-gradient(circle at 34% 28%, #9ff0ff, #2aa9f5 48%, #0b5fe0); }
+  .d2 { width: 170px; height: 170px; left: 640px; top: -62px; background: radial-gradient(circle at 34% 30%, #bfe6ff, #3c9dff 50%, #0a56d8); }
+  .d3 { width: 200px; height: 200px; left: 1052px; top: 456px; background: radial-gradient(circle at 34% 28%, #ffe2c2, #ffac6b 52%, #f07d3a); }
+
+  .glass {
+    position: absolute;
+    border-radius: 56px;
+    background: linear-gradient(155deg, rgba(255,255,255,.74), rgba(255,255,255,.56) 45%, rgba(255,255,255,.46));
+    box-shadow:
+      inset 0 2px 1px rgba(255,255,255,1), inset 2px 0 1px rgba(255,255,255,.7), inset 0 -2px 1px rgba(255,255,255,.75),
+      inset 0 -26px 44px -30px rgba(0,72,160,.35), 0 30px 60px -22px rgba(16,44,92,.45), 0 3px 10px rgba(16,44,92,.10);
+    backdrop-filter: blur(16px) saturate(1.7);
+  }
+  .card { inset: 40px; padding: 0 0 0 58px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 118px; font-weight: 800; letter-spacing: -.045em; line-height: 1; margin-left: -5px; }
+  .role { font-size: 56px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: #0062cc; margin-top: 22px; }
+  .line { font-size: 38px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: #1d1d22; margin: 26px 0 38px; white-space: nowrap; }
+  .tags { display: flex; gap: 12px; }
+  .tags span {
+    padding: 11px 22px; border-radius: 30px; font-size: 28px; font-weight: 600; letter-spacing: -.012em; white-space: nowrap;
+    background: rgba(255,255,255,.78); box-shadow: inset 0 1.5px 0 #fff, 0 0 0 1.5px rgba(60,60,67,.10), 0 6px 14px -8px rgba(16,44,92,.35);
+  }
+  .photo { right: 92px; top: 104px; width: 262px; height: 386px; padding: 11px; border-radius: 48px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 38px; display: block; }
+  .bubble { position: absolute; right: 48px; top: 412px; width: 132px; height: 132px; border-radius: 50%; backdrop-filter: blur(5px) saturate(1.5) brightness(1.12); filter: drop-shadow(0 12px 16px rgba(16,44,92,.32)); }
+  .bubble img { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+  <i class="drop d1"></i><i class="drop d2"></i><i class="drop d3"></i>
+  <div class="glass card" data-lens="34,120,5">
+    <h1>Vaggos Val</h1>
+    <p class="role">Voice AI Engineer</p>
+    <p class="line">Automating a simpler life, one call at a time.</p>
+    <div class="tags"><span>Voice AI</span><span>SIP &amp; SS7</span><span>Automation</span><span>iOS</span></div>
+  </div>
+  <div class="glass photo"><img src="../assets/portrait.png" alt=""></div>
+  <div class="bubble"><img src="../assets/favicon.svg" alt=""></div>
+<script>
+  // Bends what is behind the glass near its edge (same idea as the site's menu bar)
+  document.querySelectorAll('[data-lens]').forEach((el, n) => {
+    const [bezel, scale, blur] = el.dataset.lens.split(',').map(Number);
+    const w = el.offsetWidth, h = el.offsetHeight, r = parseFloat(getComputedStyle(el).borderRadius);
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'), m = x.createImageData(w, h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const px = i + .5 - w / 2, py = j + .5 - h / 2, qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      let nx, ny, d;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy) || 1; nx = qx / l; ny = qy / l; d = r - l; }
+      else if (qx > qy) { nx = 1; ny = 0; d = r - qx; } else { nx = 0; ny = 1; d = r - qy; }
+      const b = (1 - Math.min(Math.max(d / bezel, 0), 1)) ** 2, k = (j * w + i) * 4;
+      m.data[k] = 128 - Math.sign(px) * nx * b * 127; m.data[k + 1] = 128 - Math.sign(py) * ny * b * 127; m.data[k + 2] = 128; m.data[k + 3] = 255;
+    }
+    x.putImageData(m, 0, 0);
+    document.body.insertAdjacentHTML('beforeend', `<svg style="position:absolute;width:0;height:0"><filter id="l${n}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="s"/><feImage href="${c.toDataURL()}" x="0" y="0" width="${w}" height="${h}" result="m"/><feDisplacementMap in="s" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+    el.style.backdropFilter = `url(#l${n}) saturate(1.6)`;
+  });
+</script>
+</body>
+</html>

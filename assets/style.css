@@ -242,7 +242,9 @@ h1, h2, h3 { color: var(--ink); line-height: 1.12; letter-spacing: -.02em; text-
   padding: 72px 0 88px;
 }
 .hero h1 { font-size: clamp(52px, 8vw, 92px); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
-.hero .lead { font-size: 20px; line-height: 1.5; max-width: 33em; margin: 24px 0 32px; }
+.hero .slogan { font-size: 28px; font-weight: 650; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); margin-top: 20px; text-wrap: balance; }
+.slogan span { display: inline-block; } /* breaks at the comma first */
+.hero .lead { font-size: 20px; line-height: 1.5; max-width: 33em; margin: 12px 0 32px; }
 .photo { padding: 10px; border-radius: 34px; }
 .photo img { width: 260px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 24px; }
 
@@ -318,7 +320,8 @@ footer { padding: 0 0 36px; text-align: center; font-size: 15px; color: var(--qu
   .hero .photo { order: -1; justify-self: start; border-radius: 28px; padding: 8px; }
   .photo img { width: 148px; border-radius: 20px; }
   .hero h1 { font-size: 56px; }
-  .hero .lead { font-size: 18px; margin: 16px 0 26px; }
+  .hero .slogan { font-size: 24px; margin-top: 14px; }
+  .hero .lead { font-size: 18px; margin: 10px 0 26px; }
   .nav { padding-left: 18px; }
   .nav-links { gap: 0; }
   .nav-links a { padding: 0 11px; }

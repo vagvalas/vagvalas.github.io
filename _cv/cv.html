@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vaggos Val, Voice AI Engineer, CV</title>
+<meta name="author" content="Vaggos Val">
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    width: 210mm; height: 297mm; overflow: hidden; position: relative;
+    padding: 9mm;
+    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 3.5mm;
+    font: 400 8.9pt/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #3c3c43; font-variant-ligatures: none; /* keeps "fi" and "fl" readable to CV scanners */
+    background:
+      radial-gradient(120mm 105mm at 92% 4%, rgba(64,156,255,.62), rgba(64,156,255,0) 72%),
+      radial-gradient(100mm 100mm at 0% 34%, rgba(90,213,226,.52), rgba(90,213,226,0) 72%),
+      radial-gradient(115mm 100mm at 100% 76%, rgba(255,184,120,.50), rgba(255,184,120,0) 72%),
+      radial-gradient(110mm 95mm at 8% 102%, rgba(84,140,255,.50), rgba(84,140,255,0) 72%),
+      #f2f2f7;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { color: #000; letter-spacing: -.015em; line-height: 1.2; }
+  .job h3 { white-space: nowrap; }
+
+  /* Glass: a bright rim fading round the edge over a translucent white sheet */
+  .glass {
+    border: .35mm solid transparent;
+    border-radius: 6mm;
+    background:
+      linear-gradient(155deg, rgba(255,255,255,.80), rgba(255,255,255,.56) 45%, rgba(255,255,255,.46)) padding-box,
+      linear-gradient(150deg, #fff, rgba(255,255,255,.55) 35%, rgba(120,160,215,.42) 75%, rgba(255,255,255,.95)) border-box;
+    box-shadow: inset 0 .4mm 0 rgba(255,255,255,.95), inset 0 -4mm 7mm -5mm rgba(0,72,160,.20), 0 4mm 10mm -4mm rgba(20,50,95,.30), 0 .4mm 1.4mm rgba(20,50,95,.07);
+    backdrop-filter: blur(6mm) saturate(1.7);
+  }
+
+  /* build.sh renders this page twice. #glass: only the glass, saved as a picture.
+     #print: that picture with the live text on top, so every PDF viewer shows the same thing. */
+  .only-glass :is(h1, h2, h3, p, a, span, li), .only-glass li::marker { color: transparent !important; }
+  .only-glass img { visibility: hidden; }
+  .only-glass .job { border-color: transparent !important; }
+  .for-print body { background: url(glass.jpg) 0 0 / 210.4mm 297.8mm no-repeat; }
+  .for-print .glass { background: none; box-shadow: none; backdrop-filter: none; }
+  .only-glass .contact > *, .only-glass .tags li { visibility: hidden; }
+  .for-print .contact > *, .for-print .tags li { background: #fbfcfe; border-color: #dde2ea; }
+
+  header { display: grid; grid-template-columns: 28mm 1fr; gap: 3.5mm 7mm; align-items: center; padding: 5mm 6.5mm; }
+  header img { width: 28mm; height: 28mm; border-radius: 50%; border: 1mm solid #fff; display: block; }
+  h1 { font-size: 29pt; font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+  .full-name { font-size: 9.3pt; color: #5f5f66; margin-top: 1.2mm; }
+  .role { font-size: 13pt; font-weight: 700; color: #0062cc; margin-top: 1.4mm; }
+  .role span { font-size: 9.3pt; font-weight: 400; color: #5f5f66; margin-left: 2mm; }
+  .summary { margin-top: 1.8mm; font-size: 9.2pt; }
+  .contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 1.4mm; }
+  .contact > * { padding: .9mm 2.5mm; border-radius: 4mm; background: rgba(255,255,255,.75); border: .25mm solid rgba(60,60,67,.13); color: #000; font-size: 8pt; font-weight: 500; }
+
+  main { display: grid; grid-template-rows: 1fr auto; gap: 3.5mm; min-height: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .pair .item + .item { margin-top: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 66mm; gap: 3.5mm; min-height: 0; }
+  .card { padding: 4.6mm 5.5mm; }
+  .side { display: grid; gap: 3.5mm; grid-template-rows: auto auto 1fr; }
+  .side .card { padding: 4.4mm 5mm; }
+  h2 { font-size: 13pt; font-weight: 700; margin-bottom: 2.2mm; }
+  .side h2 { font-size: 11.5pt; margin-bottom: 2.2mm; }
+  h3 { font-size: 10pt; font-weight: 700; }
+  .side h3 { font-size: 8.9pt; letter-spacing: -.02em; }
+  .experience { display: flex; flex-direction: column; }
+  .job + .job { padding-top: 3.6mm; margin-top: auto; border-top: .25mm solid rgba(60,60,67,.16); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .when, .where { font-size: 8.5pt; color: #5f5f66; }
+  .when { white-space: nowrap; }
+  ul.points { padding-left: 4mm; margin-top: 1.6mm; font-size: 9.3pt; line-height: 1.45; }
+  .points li + li { margin-top: 1mm; }
+  .points li::marker { color: #007aff; }
+  .item + .item { margin-top: 2.4mm; }
+  .label { font-size: 8.5pt; font-weight: 500; color: #5f5f66; margin: 2.4mm 0 1.3mm; }
+  h2 + .label { margin-top: 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; list-style: none; }
+  .tags li { padding: .5mm 2.2mm; border-radius: 3mm; font-size: 8.2pt; color: #000; background: rgba(255,255,255,.75); border: .25mm solid rgba(60,60,67,.13); }
+</style>
+<script>
+  if (location.hash === '#glass') document.documentElement.className = 'only-glass';
+  if (location.hash === '#print') document.documentElement.className = 'for-print';
+</script>
+</head>
+<body>
+  <header class="glass">
+    <img src="avatar.jpg" alt="Portrait of Vaggos Val">
+    <div>
+      <h1>Vaggos Val</h1>
+      <p class="full-name">Evangelos Valassopoulos</p>
+      <p class="role">Voice AI Engineer <span>Larissa, Greece</span></p>
+      <p class="summary">Voice AI engineer connecting AI agents to phone systems and business tools. Strong foundation in backend systems, automation and problem-solving, with an MSc in Software Engineering (Mobile &amp; Web Apps). Also building iOS apps in Swift and SwiftUI.</p>
+    </div>
+    <div class="contact">
+      <a href="mailto:info@vagval.com">info@vagval.com</a>
+      <a href="tel:+306934514977">+30 693 451 4977</a>
+      <a href="https://vagval.com">vagval.com</a>
+      <a href="https://linkedin.com/in/vaggelis-val">linkedin.com/in/vaggelis-val</a>
+      <a href="https://github.com/vagvalas">github.com/vagvalas</a>
+    </div>
+  </header>
+
+  <div class="cols">
+    <main>
+    <section class="glass card experience">
+      <h2>Work experience</h2>
+      <section class="job">
+        <div class="top"><h3>Voice AI Engineer</h3><span class="when">Jun 2026 – Present</span></div>
+        <p class="where">Voicelogica</p>
+        <ul class="points">
+          <li>Connect AI voice agents to external tools and business systems</li>
+          <li>Integrate call centre telephony using SIP and SS7</li>
+          <li>Gather requirements and define the call scenarios each voice agent must handle</li>
+          <li>Test agents against real business processes to automate them</li>
+        </ul>
+      </section>
+      <section class="job">
+        <div class="top"><h3>Software Engineer</h3><span class="when">Nov 2025 – Jun 2026</span></div>
+        <p class="where">Netcompany, Athens, Greece</p>
+        <ul class="points">
+          <li>Developed custom C# (WPF) automation tools for Unix monitoring and SSH-based management</li>
+          <li>Maintained stable WAY4 environments (DEV / UAT / PREPROD / QA) for critical banking operations</li>
+          <li>Gained experience with real-world software lifecycle and release workflows</li>
+        </ul>
+      </section>
+      <section class="job">
+        <div class="top"><h3>Business Development &amp; Software Coordinator</h3><span class="when">Jan 2019 – Oct 2025</span></div>
+        <p class="where">KEK – ARGO (LifeLong Learning Center), Larissa, Greece</p>
+        <ul class="points">
+          <li>Developed C# applications and automated processes for office workflows</li>
+          <li>Managed the LMS platform and coordinated people management, promotion and advertising</li>
+          <li>Applied Agile methodology and built Python scripts for internal tooling</li>
+        </ul>
+      </section>
+      <section class="job">
+        <div class="top"><h3>Sales Employee</h3><span class="when">Oct 2013 – Oct 2014</span></div>
+        <p class="where">Cosmote Business Partner, Piraeus, Greece</p>
+        <ul class="points">
+          <li>Sold Cosmote digital products, including mobile and home contracts</li>
+          <li>Managed EPOS, Cosmote’s internal system, and provided technical support including ROM flashing</li>
+        </ul>
+      </section>
+    </section>
+      <section class="glass card">
+        <h2>Education</h2>
+        <div class="pair">
+        <div class="item"><h3>M.Sc. Software Engineering</h3><p class="where">Mobile &amp; Web Apps, University of Thessaly, Larissa</p><p class="when">Oct 2021 – Jul 2024</p></div>
+        <div class="item"><h3>B.Sc. Applied Informatics</h3><p class="where">University of Macedonia, Thessaloniki</p><p class="when">Oct 2014 – Jun 2021</p></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="side">
+      <section class="glass card">
+        <h2>Skills</h2>
+        <p class="label">Voice AI and solutions</p>
+        <ul class="tags"><li>Voice AI Agents</li><li>SIP</li><li>SS7</li><li>Tool Integration</li><li>Process Automation</li><li>Solutions Engineering</li><li>Requirements Analysis</li><li>Scenario Testing</li></ul>
+        <p class="label">Technical</p>
+        <ul class="tags"><li>C#</li><li>Python</li><li>SwiftUI</li><li>HTML</li><li>.NET</li><li>Git</li><li>MVP</li><li>Adobe</li></ul>
+        <p class="label">Soft skills</p>
+        <ul class="tags"><li>Problem Solving</li><li>Continuous Learning</li><li>Attention to Detail</li><li>Client-Centric</li><li>Collaboration</li></ul>
+      </section>
+      <section class="glass card">
+        <h2>Projects</h2>
+        <div class="item"><h3><a href="https://github.com/vagvalas/Song-Identifier">Song Identifier</a></h3><p class="where">Python desktop app that matches songs playing on your PC, using ShazamIO</p></div>
+        <div class="item"><h3><a href="https://github.com/vagvalas/GuessGame">GuessGame</a></h3><p class="where">SwiftUI quiz game for iOS</p></div>
+      </section>
+      <section class="glass card">
+        <h2>Certificate and languages</h2>
+        <div class="item"><h3>iOS Development with UIKit &amp; SwiftUI</h3><p class="where">Incl. machine learning, Feb – Apr 2026</p></div>
+        <div class="item"><h3>Greek</h3><p class="where">Native / Bilingual</p></div>
+        <div class="item"><h3>English</h3><p class="where">Full Professional Proficiency</p></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
